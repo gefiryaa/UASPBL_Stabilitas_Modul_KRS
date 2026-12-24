@@ -28,3 +28,6 @@ go.work.sum
 # OS files
 .DS_Store
 Thumbs.db
+
+# Hasil JMeter (besar, tidak di-commit)
+jmeter/hasil

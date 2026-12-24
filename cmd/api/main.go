@@ -21,6 +21,8 @@ func main() {
 		})
 	})
 
+	registerStatusRoute(app, newStatusStoreFromEnv())
+
 	log.Println("KRSFlow API running on port 3000")
 
 	log.Fatal(app.Listen(":3000"))
