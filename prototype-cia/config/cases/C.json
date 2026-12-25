@@ -1,0 +1,44 @@
+[
+  {
+    "nama": "tepat 20 SKS",
+    "mhs": {
+      "nim": "x",
+      "fakultas": "C",
+      "angkatan": 2024,
+      "ips": 3.0,
+      "lulus": []
+    },
+    "paket": [
+      {
+        "id": "X-A",
+        "matkul": "X",
+        "sks": 20,
+        "hari": 1,
+        "mulai": 420,
+        "selesai": 520
+      }
+    ],
+    "lolos": true
+  },
+  {
+    "nama": "21 SKS IPS 3.0",
+    "mhs": {
+      "nim": "x",
+      "fakultas": "C",
+      "angkatan": 2024,
+      "ips": 3.0,
+      "lulus": []
+    },
+    "paket": [
+      {
+        "id": "X-A",
+        "matkul": "X",
+        "sks": 21,
+        "hari": 1,
+        "mulai": 420,
+        "selesai": 520
+      }
+    ],
+    "lolos": false
+  }
+]

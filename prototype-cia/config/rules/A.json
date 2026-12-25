@@ -1,0 +1,30 @@
+{
+  "fakultas": "A",
+  "versi": 1,
+  "max_sks": [
+    {
+      "min_ips": 0,
+      "sks": 18
+    },
+    {
+      "min_ips": 2.5,
+      "sks": 21
+    },
+    {
+      "min_ips": 3.0,
+      "sks": 24
+    }
+  ],
+  "angkatan": [
+    2023,
+    2024,
+    2025,
+    2026
+  ],
+  "cek_bentrok": true,
+  "prasyarat": {
+    "IF202": [
+      "IF101"
+    ]
+  }
+}

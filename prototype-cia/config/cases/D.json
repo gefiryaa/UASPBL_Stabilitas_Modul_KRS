@@ -1,0 +1,44 @@
+[
+  {
+    "nama": "angkatan 2024",
+    "mhs": {
+      "nim": "x",
+      "fakultas": "D",
+      "angkatan": 2024,
+      "ips": 3.0,
+      "lulus": []
+    },
+    "paket": [
+      {
+        "id": "X-A",
+        "matkul": "X",
+        "sks": 3,
+        "hari": 1,
+        "mulai": 420,
+        "selesai": 520
+      }
+    ],
+    "lolos": true
+  },
+  {
+    "nama": "angkatan 2023 belum dibuka",
+    "mhs": {
+      "nim": "x",
+      "fakultas": "D",
+      "angkatan": 2023,
+      "ips": 3.0,
+      "lulus": []
+    },
+    "paket": [
+      {
+        "id": "X-A",
+        "matkul": "X",
+        "sks": 3,
+        "hari": 1,
+        "mulai": 420,
+        "selesai": 520
+      }
+    ],
+    "lolos": false
+  }
+]
