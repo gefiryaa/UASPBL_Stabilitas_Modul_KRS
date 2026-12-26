@@ -1,3 +1,4 @@
+
 BEGIN;
 
 CREATE TABLE kelas (
@@ -15,7 +16,7 @@ CREATE TABLE krs_submissions (
     fakultas        VARCHAR(10)  NOT NULL,
     idempotency_key VARCHAR(100) NOT NULL,
     state           VARCHAR(20)  NOT NULL DEFAULT 'QUEUED'
-        CHECK (state IN ('QUEUED', 'CONFIRMED', 'FAILED', 'COMPENSATED')),
+        CHECK (state IN ('QUEUED', 'PROCESSING', 'CONFIRMED', 'FAILED', 'COMPENSATED')),
     reason          TEXT,
     created_at      TIMESTAMPTZ  NOT NULL DEFAULT now(),
     updated_at      TIMESTAMPTZ  NOT NULL DEFAULT now(),
@@ -43,5 +44,12 @@ CREATE TABLE krs_mahasiswa (
     FOREIGN KEY (submission_id, kode_kelas)
         REFERENCES krs_submission_kelas (submission_id, kode_kelas)
 );
+
+CREATE INDEX idx_submission_kelas_kode_kelas
+    ON krs_submission_kelas (kode_kelas);
+CREATE INDEX idx_krs_mahasiswa_kelas
+    ON krs_mahasiswa (kode_kelas, semester);
+CREATE INDEX idx_krs_mahasiswa_submission
+    ON krs_mahasiswa (submission_id, kode_kelas);
 
 COMMIT;
