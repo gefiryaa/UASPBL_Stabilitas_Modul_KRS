@@ -41,7 +41,7 @@ Data dummy mencakup `sub-001` (QUEUED) dan `sub-002` (CONFIRMED) untuk NIM `4342
 | GET | `/api/v1/health` | Mengembalikan status kesehatan API |
 | GET | `/api/v1/krs/status/:id` | Mengembalikan status pengajuan KRS berdasarkan ID |
 
-Endpoint status sementara menerima NIM melalui header `X-NIM`. Header ini akan digantikan dengan NIM dari token autentikasi. Status yang tersedia: `QUEUED`, `CONFIRMED`, `FAILED` (dengan `reason`), dan `COMPENSATED`.
+Endpoint status sementara menerima NIM melalui header `X-NIM`. Header ini hanya untuk prototipe lokal dan tidak aman karena siapa saja dapat mengisinya. Autentikasi belum diimplementasikan; nantinya NIM wajib diambil dari token autentikasi. Status mengikuti alur `QUEUED`, `PROCESSING`, lalu `CONFIRMED`, `FAILED` (dengan `reason`), atau `COMPENSATED`.
 
 Contoh respons:
 

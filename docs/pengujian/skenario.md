@@ -2,6 +2,8 @@
 
 Skenario berikut direncanakan untuk pengujian lokal. Hasil aktual belum diisi.
 
+Alur state status: `QUEUED`, `PROCESSING`, lalu `CONFIRMED`, `FAILED`, atau `COMPENSATED`.
+
 | ID | Tujuan | Langkah | Jumlah user | Hasil yang diharapkan | Indikator lulus |
 |---|---|---|---:|---|---|
 | STATUS-01 | Memastikan status pengajuan dapat dibaca oleh pemiliknya | GET `/api/v1/krs/status/sub-001` ke localhost dengan header `X-NIM: 434241001` | 1 | HTTP 200, `success` bernilai `true`, ID `sub-001`, state `QUEUED` | Kode HTTP dan ID serta state di respons sesuai harapan |

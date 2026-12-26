@@ -14,6 +14,7 @@ type StatusState string
 
 const (
 	StatusQueued      StatusState = "QUEUED"
+	StatusProcessing  StatusState = "PROCESSING"
 	StatusConfirmed   StatusState = "CONFIRMED"
 	StatusFailed      StatusState = "FAILED"
 	StatusCompensated StatusState = "COMPENSATED"
@@ -45,7 +46,7 @@ func NewMemoryStatusStore(statuses ...KRSStatus) *MemoryStatusStore {
 	return store
 }
 
-func newStatusStoreFromEnv() *MemoryStatusStore {
+func newStatusStoreFromEnv() StatusStore {
 	if os.Getenv("SEED_DUMMY") != "true" {
 		return NewMemoryStatusStore()
 	}
@@ -71,10 +72,14 @@ func (s *MemoryStatusStore) GetStatus(ctx context.Context, id string) (KRSStatus
 	return status, nil
 }
 
+// nimFromRequest reads the prototype header, which is insecure because anyone can supply it.
+func nimFromRequest(c *fiber.Ctx) string {
+	return strings.TrimSpace(c.Get("X-NIM"))
+}
+
 func registerStatusRoute(app *fiber.App, store StatusStore) {
 	app.Get("/api/v1/krs/status/:id", func(c *fiber.Ctx) error {
-		// Replace this temporary header with the NIM from the authenticated token.
-		nim := strings.TrimSpace(c.Get("X-NIM"))
+		nim := nimFromRequest(c)
 		if nim == "" {
 			return c.Status(fiber.StatusUnauthorized).JSON(fiber.Map{
 				"success": false,

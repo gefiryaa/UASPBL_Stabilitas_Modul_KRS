@@ -121,6 +121,7 @@ func TestStatusRouteReturnsAllStates(t *testing.T) {
 		reason string
 	}{
 		{name: "queued", state: StatusQueued},
+		{name: "processing", state: StatusProcessing},
 		{name: "confirmed", state: StatusConfirmed},
 		{name: "failed", state: StatusFailed, reason: "quota exceeded"},
 		{name: "compensated", state: StatusCompensated},
