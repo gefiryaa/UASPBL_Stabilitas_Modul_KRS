@@ -1,0 +1,52 @@
+[
+  {
+    "nama": "teori dan praktikum",
+    "mhs": {
+      "nim": "x",
+      "fakultas": "B",
+      "angkatan": 2024,
+      "ips": 3.0,
+      "lulus": []
+    },
+    "paket": [
+      {
+        "id": "KM101-A",
+        "matkul": "KM101",
+        "sks": 3,
+        "hari": 1,
+        "mulai": 420,
+        "selesai": 520
+      },
+      {
+        "id": "KM101P-A",
+        "matkul": "KM101P",
+        "sks": 1,
+        "hari": 2,
+        "mulai": 420,
+        "selesai": 520
+      }
+    ],
+    "lolos": true
+  },
+  {
+    "nama": "teori saja",
+    "mhs": {
+      "nim": "x",
+      "fakultas": "B",
+      "angkatan": 2024,
+      "ips": 3.0,
+      "lulus": []
+    },
+    "paket": [
+      {
+        "id": "KM101-A",
+        "matkul": "KM101",
+        "sks": 3,
+        "hari": 1,
+        "mulai": 420,
+        "selesai": 520
+      }
+    ],
+    "lolos": false
+  }
+]

@@ -1,0 +1,46 @@
+[
+  {
+    "nama": "prasyarat terpenuhi",
+    "mhs": {
+      "nim": "x",
+      "fakultas": "A",
+      "angkatan": 2024,
+      "ips": 3.0,
+      "lulus": [
+        "IF101"
+      ]
+    },
+    "paket": [
+      {
+        "id": "IF202-A",
+        "matkul": "IF202",
+        "sks": 3,
+        "hari": 1,
+        "mulai": 420,
+        "selesai": 520
+      }
+    ],
+    "lolos": true
+  },
+  {
+    "nama": "prasyarat kurang",
+    "mhs": {
+      "nim": "x",
+      "fakultas": "A",
+      "angkatan": 2024,
+      "ips": 3.0,
+      "lulus": []
+    },
+    "paket": [
+      {
+        "id": "IF202-A",
+        "matkul": "IF202",
+        "sks": 3,
+        "hari": 1,
+        "mulai": 420,
+        "selesai": 520
+      }
+    ],
+    "lolos": false
+  }
+]
