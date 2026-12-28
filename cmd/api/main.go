@@ -18,6 +18,7 @@ func main() {
 	app := fiber.New()
 
 	handler.RegisterRoutes(app)
+	registerStatusRoute(app, newStatusStoreFromEnv())
 
 	log.Printf("%s running on port %s", cfg.AppName, cfg.Port)
 

@@ -1,0 +1,165 @@
+{
+  "info": {
+    "_postman_id": "a2b833fb-b130-4bb3-87e0-c4c38eac9022",
+    "name": "KRSFlow Local API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "nim",
+      "value": "434241001",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/api/v1/health"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('health response envelope', function () {",
+              "  const body = pm.response.json();",
+              "  pm.expect(body.success).to.eql(true);",
+              "  pm.expect(body.data.service).to.eql('KRSFlow');",
+              "  pm.expect(body.data.status).to.eql('healthy');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Status sub-001",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-NIM",
+            "value": "{{nim}}",
+            "type": "text"
+          }
+        ],
+        "url": "{{base_url}}/api/v1/krs/status/sub-001"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('status response is QUEUED', function () {",
+              "  const body = pm.response.json();",
+              "  pm.expect(body.success).to.eql(true);",
+              "  pm.expect(body.message).to.eql('KRS status retrieved');",
+              "  pm.expect(body.data.id).to.eql('sub-001');",
+              "  pm.expect(body.data.state).to.eql('QUEUED');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Status tanpa X-NIM",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/api/v1/krs/status/sub-001"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 401', function () { pm.response.to.have.status(401); });",
+              "pm.test('unauthorized response envelope', function () {",
+              "  const body = pm.response.json();",
+              "  pm.expect(body.success).to.eql(false);",
+              "  pm.expect(body.message).to.eql('NIM header is required');",
+              "  pm.expect(body.data).to.eql(null);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Status sub-003 milik NIM lain",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-NIM",
+            "value": "{{nim}}",
+            "type": "text"
+          }
+        ],
+        "url": "{{base_url}}/api/v1/krs/status/sub-003"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 404', function () { pm.response.to.have.status(404); });",
+              "pm.test('foreign status is hidden', function () {",
+              "  const body = pm.response.json();",
+              "  pm.expect(body.success).to.eql(false);",
+              "  pm.expect(body.message).to.eql('KRS status not found');",
+              "  pm.expect(body.data).to.eql(null);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Status ID tidak ada",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-NIM",
+            "value": "{{nim}}",
+            "type": "text"
+          }
+        ],
+        "url": "{{base_url}}/api/v1/krs/status/id-tidak-ada"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 404', function () { pm.response.to.have.status(404); });",
+              "pm.test('unknown status response envelope', function () {",
+              "  const body = pm.response.json();",
+              "  pm.expect(body.success).to.eql(false);",
+              "  pm.expect(body.message).to.eql('KRS status not found');",
+              "  pm.expect(body.data).to.eql(null);",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
