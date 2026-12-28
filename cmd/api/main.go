@@ -3,25 +3,23 @@ package main
 import (
 	"log"
 
+	"krsflow/config"
+	"krsflow/internal/handler"
+
 	"github.com/gofiber/fiber/v2"
 )
 
 func main() {
+	cfg, err := config.Load()
+	if err != nil {
+		log.Fatal(err)
+	}
+
 	app := fiber.New()
 
-	// Health Check Endpoint
-	app.Get("/api/v1/health", func(c *fiber.Ctx) error {
-		return c.Status(fiber.StatusOK).JSON(fiber.Map{
-			"success": true,
-			"message": "KRSFlow API is running",
-			"data": fiber.Map{
-				"service": "KRSFlow",
-				"status":  "healthy",
-			},
-		})
-	})
+	handler.RegisterRoutes(app)
 
-	log.Println("KRSFlow API running on port 3000")
+	log.Printf("%s running on port %s", cfg.AppName, cfg.Port)
 
-	log.Fatal(app.Listen(":3000"))
+	log.Fatal(app.Listen(":" + cfg.Port))
 }
